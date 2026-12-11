@@ -1,9 +1,10 @@
 import { fixupConfigRules } from '@eslint/compat'
 import love from 'eslint-config-love'
 import { flatConfigs } from 'eslint-plugin-import'
+import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
-import neostandard from 'neostandard'
+import { neostandard, plugins } from 'neostandard'
 
 // Legacy plugins still use rule APIs removed in ESLint 10.
 export const cowtech = fixupConfigRules([
@@ -67,11 +68,11 @@ export const cowtech = fixupConfigRules([
     ...love,
     files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
-      parser: neostandard.plugins['typescript-eslint'].parser,
+      parser: plugins['typescript-eslint'].parser,
       sourceType: 'module'
     },
     plugins: {
-      '@typescript-eslint': neostandard.plugins['typescript-eslint'].plugin
+      '@typescript-eslint': plugins['typescript-eslint'].plugin
     },
     rules: {
       /*
@@ -108,9 +109,35 @@ export const cowtech = fixupConfigRules([
       }
     },
     plugins: {
+      react,
       'react-hooks': reactHooks
     },
+    settings: {
+      react: {
+        version: '17'
+      },
+      linkComponents: ['Link']
+    },
     rules: {
+      // Preserve the React checks previously supplied by Neostandard 0.13.
+      'react/jsx-fragments': ['error', 'syntax'],
+      'react/jsx-handler-names': 'error',
+      'react/jsx-no-comment-textnodes': 'error',
+      'react/jsx-no-duplicate-props': 'error',
+      'react/jsx-no-target-blank': ['error', { enforceDynamicLinks: 'always' }],
+      'react/jsx-no-undef': ['error', { allowGlobals: true }],
+      'react/jsx-uses-vars': 'error',
+      'react/no-children-prop': 'error',
+      'react/no-danger-with-children': 'error',
+      'react/no-deprecated': 'error',
+      'react/no-direct-mutation-state': 'error',
+      'react/no-find-dom-node': 'error',
+      'react/no-is-mounted': 'error',
+      'react/no-unescaped-entities': ['error', { forbid: ['>', '}'] }],
+      'react/no-render-return-value': 'error',
+      'react/require-render-return': 'error',
+      'react/self-closing-comp': 'error',
+      // Custom rules
       '@stylistic/jsx-quotes': [2, 'prefer-double'],
       'react-hooks/exhaustive-deps': 'warn',
       'react-hooks/rules-of-hooks': 'error',

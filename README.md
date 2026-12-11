@@ -31,14 +31,15 @@ The preset includes `@eslint/compat` for legacy plugins running on ESLint 10.
 Consumers do not need to wrap it with `fixupConfigRules`.
 
 TypeScript-aware linting still requires the TypeScript 6 JavaScript API, supplied
-by this package through the `typescript` alias. In projects compiled with TypeScript 7,
+by this package through `typescript: ^6.0.3`. This range excludes TypeScript 7.
+In projects compiled with TypeScript 7,
 keep the native compiler and the lint-compatible API installed separately:
 
 ```json
 {
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "typescript": "^6.0.3"
   }
 }
 ```

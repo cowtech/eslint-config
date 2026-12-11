@@ -40,20 +40,21 @@
   "dependencies": {
     "@eslint/compat": "^2.1.1",
     "eslint-config-love": "^158.0.0",
-    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.13.0",
-    "neostandard": "^0.13.0",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.71.0"
+    "globals": "^17.15.0",
+    "neostandard": "^0.14.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
   },
   "peerDependencies": {
-    "eslint": "^10.11.0"
+    "eslint": "^10.16.0"
   },
   "devDependencies": {
-    "eslint": "^10.11.0",
-    "prettier": "^3.9.9"
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2"
   },
   "engines": {
     "node": ">= 22.21.0"
