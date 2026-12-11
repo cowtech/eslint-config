@@ -1,3 +1,7 @@
+### 2026-12-11 / 13.0.0
+
+- feat!: Restored React lint rules and updated dependencies.
+
 ### 2026-10-02 / 12.0.0
 
 - feat: Updated to ESLint 10.
